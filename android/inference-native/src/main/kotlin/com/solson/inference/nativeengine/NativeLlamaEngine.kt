@@ -239,7 +239,7 @@ class NativeLlamaEngine(
      * Cancels any active generation, acquires [opMutex], releases native model state,
      * and leaves the LLM UNLOADED. The LLM is NEVER auto-reloaded by this engine.
      */
-    suspend fun unloadForExternalTask(): Boolean = withContext(inferenceDispatcher) {
+    override suspend fun unloadForExternalTask(): Boolean = withContext(inferenceDispatcher) {
         if (initialized && _engineState.value.status == InferenceEngineStatus.GENERATING) {
             NativeLlamaBridge.nativeRequestAbort()
         }
