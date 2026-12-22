@@ -65,7 +65,7 @@ class SolSonExperienceAdapter(
                 webSearchEnabled = s.webSearchEnabled,
                 braveSearchConfigured = s.braveSearchConfigured,
                 offlineOnlyMode = s.offlineOnlyMode,
-                autoMemoryEnabled = s.autoMemoryEnabled
+                autoMemoryEnabled = s.inference.autoMemoryEnabled
             )
         }
         .stateIn(
