@@ -223,6 +223,12 @@ interface LocalInferenceEngine {
 
     suspend fun unloadModel()
 
+    /** Releases the active LLM before another exclusive local engine task. */
+    suspend fun unloadForExternalTask(): Boolean {
+        unloadModel()
+        return true
+    }
+
     suspend fun generateResponse(
         request: GenerationRequest,
         onProgress: (phase: GenerationPhase, generatedTokens: Int) -> Unit = { _, _ -> }
