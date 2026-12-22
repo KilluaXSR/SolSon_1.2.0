@@ -6,6 +6,7 @@ on:
     paths:
       - 'SolSon-1.2.0-repository-layout(1).zip'
       - '.github/workflows/solson-unpack-build.yml'
+      - 'android/**'
   workflow_dispatch:
 
 permissions:
