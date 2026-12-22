@@ -339,7 +339,7 @@ private fun ClassicExperienceHost(
                         onUpsertNote = { id, title, content -> vm.upsertMemoryNote(id, title, content) },
                         onDeleteNote = { vm.deleteMemoryNote(it) },
                         onClearAll = { vm.clearAllMemory() },
-                        autoMemoryEnabled = settings.autoMemoryEnabled,
+                        autoMemoryEnabled = settings.inference.autoMemoryEnabled,
                         onAutoMemoryToggle = { vm.setAutoMemoryEnabled(it) },
                         pendingSensitiveCandidate = pendingSensitiveCandidate,
                         onConfirmSensitiveCandidate = { vm.confirmSensitiveCandidate() },
