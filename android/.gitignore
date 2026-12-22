@@ -1,0 +1,38 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+/captures/
+.externalNativeBuild/
+.cxx/
+**/build/
+inference-native/src/main/cpp/llama.cpp/
+inference-native/src/main/cpp/stable-diffusion.cpp/
+releases/
+
+# Model weights & large local binaries (never commit)
+*.gguf
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.mnn
+*.bin
+
+# Keystores & credentials (never commit)
+*.jks
+*.keystore
+*.p12
+*.key
+*.pem
+keystore.properties
+google-services.json
+
+# Temp, partial downloads, logs & heap dumps
+*.tmp
+*.part
+*.log
+*.hprof
+.DS_Store
+Thumbs.db

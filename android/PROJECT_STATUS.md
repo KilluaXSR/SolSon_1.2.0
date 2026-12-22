@@ -1,0 +1,52 @@
+# SolSon AI 1.2.0 — Project Status & Verification Report
+
+> **Important honesty notice:** No JDK, Gradle, Android SDK/NDK, `cmake`, `clang++`, `adb`, or `gh` CLI existed in the environment that produced this source project. **No Kotlin/Java/C++ compilation, JUnit execution, KSP schema export, R8 shrink build, APK packaging, or physical-device testing has been performed.** Do not treat static checks as runtime verification.
+
+## 1. Implemented Features (Source Complete)
+
+- **Dual Independent Experience Architecture**: Fiber (`:experience:fiber`) strictly against `:core:experience-api`, Classic (`:feature:*`) preserved intact, shared `:app` lifecycle host.
+- **Text Inference (`llama.cpp` JNI)**: `solson_llama_jni.cpp` + `NativeLlamaEngine.kt` with streaming progress, cancellation, `AbortCallbackGuard`, `actualKvCacheType`, `ttftMs`, prompt truncation reporting, `VmRSS`/`VmHWM`, and `StreamingTemplateFilter` (preserving fenced/inline code spans).
+- **Multimodal Vision (`mtmd`/`clip` JNI)**: `solson_vision_jni.cpp` (fixed uninitialized `mtmd_input_text.text_len = full_prompt.size()`) + `NativeVisionEngine.kt` + `SharedVisionService.kt` + `VideoFrameSampler.kt` with EXIF rotation, adaptive duration-based frame sampling, cooperative cancellation, `[Frame N @ MM:SS]` timestamp markers, and `MTMD` target auto-detection in `CMakeLists.txt`.
+- **Standalone Offline OCR (`Tesseract4Android 4.9.0`)**: `LocalOcrService.kt` with on-demand HTTPS download/delete of `ara.traineddata` + `eng.traineddata` (never bundled in APK; **both 2/2 SHA-256 hashes & byte sizes authoritatively verified live** against `tesseract-ocr/tessdata_fast`), EXIF rotation, bounded `1600px` grayscale/contrast preprocessing, `ara+eng`/`ara`/`eng`, cooperative cancellation, `recycle()` in `finally`, ProGuard keep rules, and EN/AR controls in both Classic and Fiber.
+- **Local Image Generation (`stable-diffusion.cpp` JNI)**: `solson_sd_jni.cpp` (verified against vendored `include/stable-diffusion.h`, fixed `EULER_A_SAMPLE_METHOD` enum usage and `#include <cstdlib>`) + `solson_ggml_compat.h` shim (bridging `ggml_mul_mat_set_prec`/`ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`) + `GGML_MAX_NAME=128` ABI alignment in `CMakeLists.txt` + `NativeStableDiffusionEngine.kt` + `SharedImageGenService.kt`.
+- **Smart Memory & Conversation Branching**: `SmartMemoryEngine.kt` (Arabic/English normalization & light stemming, bigram phrases, recency decay, strict relevance gate `minScore = 0.28f`, pluggable `MemoryEmbeddingProvider` now wired optionally into `ChatCoordinator`, sensitive-fact detection, duplicate/conflict detection), `ChatCoordinator.kt` (zero unrelated-note fallback injection), and `ConversationBranching.kt` (non-destructive branching with attachment cloning & reference-counted disk cleanup).
+- **Resource Coordination & Lifecycle**: `WorkloadCoordinator` wraps `TEXT_INFERENCE` (using real model `recommendedFreeRamMb`), `VISION_INFERENCE`, `OCR_EXTRACTION`, and `IMAGE_GENERATION` with mutual unloading moved strictly *inside* the exclusive block so busy checks never cancel active jobs.
+- **Model Catalog & Resumable Downloads**: All **6/6** catalog models **authoritatively verified live** against the Hugging Face API for exact byte size and SHA-256 (`sha256Pinned = true`; `QWEN25_3B` marked non-commercial); HTTPS-only downloader (`SolSon-Android/1.2`), `If-Range`/`ETag` resume, `offlineOnlyMode` enforcement, canonical-path confinement, and interrupted pre-byte `DOWNLOADING`/`QUEUED` recovery in `ModelStorageManager.reconcileDiskState()`.
+- **Database & Migrations**: Room v3 (`SolSonDatabase.kt`) with non-destructive `MIGRATION_1_2` and `MIGRATION_2_3` (9 `ALTER TABLE` statements), `exportSchema = true`, zero `fallbackToDestructiveMigration`, `DbTransactionRunner` backed by Room's `database.withTransaction` wrapping multi-row/read-then-write operations (`createConversation`, `createBranchedConversation`, `deleteAllConversations`, `appendMessage`, `resolveConflict`, `clearAllMemory`), and `suspend` attachment file cleanup before DB cascade delete.
+- **Privacy, Rights, Security & Data Export**: `UserDataExportService.kt`, EN/AR Rights/Privacy/Data sections in Classic & Fiber, `allowBackup="false"`, backup/extraction exclusion XMLs, Android Keystore AES-256-GCM credential cipher (`enc_v1:`), zero raw API key exposure to Fiber.
+- **Localization & Tests**: 391 EN / 391 AR string keys (`Locale.forLanguageTag("ar")`), 12 pure-JVM unit test files containing 97 `@Test` methods (including 10 SQLite transaction-boundary regression tests in `RepositoryTransactionTest.kt`).
+
+## 2. Source-Level Validated (Static Python / Bash / Live Metadata Checks Only)
+
+Checks actually executed on the source tree after the Phase 5 audit and final pre-build closure:
+- Final pre-build closure fixes: closed **L-4** by adding `DbTransactionRunner` wired to Room `database.withTransaction` across `ChatRepository` and `MemoryRepository` plus 10 pure-JVM SQLite rollback/commit/cancellation tests; exposed `-Psolson.kleidiai=false` in `inference-native/build.gradle.kts` (forwarding `-DGGML_CPU_KLEIDIAI=OFF` with zero remaining CMake configure-time downloads); moved `LocalOcrService.activeApi` assignment after `TessBaseAPI.init()` returns `true` with post-`init()` cancel check; guarded `SharedVisionService.analyzeForChat()` against `importInProgress`.
+- Phase 5 hardening: disabled dynamic `-DGGML_OPENMP=OFF` (avoiding unpackaged `libomp.so` runtime crash on NDK 27 + AGP 8.7), guarded duplicate `ggml_backend_load_all()` & removed shared `llama_backend_free()` in `nativeShutdown()`, synchronized `TessBaseAPI` `stop()`/`recycle()` with `apiLock`, enforced manual HTTPS-only redirects + exact byte-count check in `LocalOcrService`, added canonical attachment path confinement in `SharedVisionService`, serialized Vision/ImageGen model imports/deletes with `AtomicBoolean`, failed closed on `StatFs` `0L`, added awaiting `cancelAndUnload()` across engines, preserved cancel flag across load→run boundaries, cleaned partial PNG outputs & stale `.tmp` files, surfaced Keystore encryption & offline-mode notices via `ChatCoordinator.postNotice`, enforced real RAM budgets & LLM unload in benchmark runs, deleted `exports/` in `deleteAllUserData()`, included OCR pack bytes in storage summary, hardened `WebSearchClient` (no SSL downgrade redirects, 2 MiB bounded body, `http(s)` URL filter, `SolSon-Android/1.2`), added `IDLE` guard in `WorkloadCoordinator.runWithBudget`, and checked `offlineOnlyMode` in `ModelDownloadWorker`.
+- `llama.cpp b13267` (`fe1563f36b91a9c99b99e1a347e43edde8e5f880`) fetched into `inference-native/src/main/cpp/llama.cpp` alongside vendored `stable-diffusion.cpp/`.
+- Real header audit: `75 / 75` `llama.cpp`/`mtmd` symbols referenced by `solson_llama_jni.cpp` and `solson_vision_jni.cpp` confirmed present; fixed uninitialized `mtmd_input_text.text_len`.
+- Cross-tree `ggml` audit: caught & fixed `GGML_MAX_NAME` ABI mismatch (`64` vs `128`) and added `solson_ggml_compat.h` bridging `ggml_mul_mat_set_prec` / `ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`.
+- Live HTTPS verification: `6 / 6` Hugging Face catalog models match exact byte size and SHA-256; `2 / 2` OCR `traineddata` packs (`ara.traineddata`, `eng.traineddata`) match exact byte size and SHA-256.
+- `bash -n` syntax check on `scripts/fetch-llama-cpp.sh` and `scripts/fetch-sd-cpp.sh`.
+- Delimiter balance (`{}`, `()`, `[]`) across all SolSon `.kt`, `.kts`, and JNI `.cpp`/`.h` files (excluding vendored `llama.cpp/` and `stable-diffusion.cpp/`).
+- Module dependency check: `0` missing Gradle project dependencies across all 17 modules.
+- JNI export parity: `22 / 22` Kotlin `external fun` declarations match `22 / 22` C++ `JNIEXPORT` symbols with exact parameter counts (`9` llama, `7` sd, `6` vision including `timestampsMs`).
+- EN/AR localization parity: `391 / 391` keys, `0` duplicates, `0` format specifier mismatches, `0` missing `R.string.*` references.
+- Room v3 `Entities.kt` vs `MIGRATION_1_2` & `MIGRATION_2_3` SQL alignment; `0` `fallbackToDestructiveMigration`.
+- `:experience:fiber` isolation: `0` `com.solson.feature.*` imports, `0` `braveSearchApiKey` references.
+- Security & hygiene scan (SolSon code): `0` `TODO`/`FIXME`/`HACK`/`XXX`, `0` suspicious `Log.*` calls, `0` hardcoded secrets, `0` cleartext remote `http://` URLs, `0` missing `SolSonIcons`/`FiberOpticIcons` refs, `0` deprecated `Locale(...)` constructors.
+
+## 3. Not Yet Compiled or Tested (Unverified)
+
+- Gradle sync, Kotlin/Android compilation, KSP Room schema JSON export, and R8 release build.
+- Execution of the 97 pure-JVM JUnit tests (`./gradlew testDebugUnitTest`).
+- CMake/NDK `27.2.12479018` compilation and linking of `libsolson_llama.so`, `libsolson_vision.so`, and `libsolson_sd.so` (including `GGML_MAX_NAME=128`, `solson_ggml_compat.h`, KleidiAI ON/OFF, pthread pool with `GGML_OPENMP=OFF`, and `libc++_shared.so`).
+- `16 KB` ELF LOAD alignment check (`llvm-readelf -l`) on all packaged `arm64-v8a` `.so` files.
+- Physical device verification (RAM/LMK, thermal throttling, `tok/s`, Vision, OCR download & recognition, ImageGen, RTL Arabic, Fiber↔Classic live switch).
+
+## 4. Known Risks / Remaining Setup Steps
+
+1. **`GGML_CPU_KLEIDIAI=ON` default FetchContent (L-3)**: `llama.cpp/ggml/src/ggml-cpu/CMakeLists.txt` downloads `kleidiai-v1.32.0-src.tar.gz` at CMake configure time when enabled; pass `-Psolson.kleidiai=false` on offline build hosts (`--offline` also requires a pre-populated Gradle cache).
+2. **Compile/link verification pending**: Both native trees are now vendored and statically checked, but full NDK compilation and linking remain unverified until built on a workstation with JDK 17 + Android SDK 35 + NDK `27.2.12479018`.
+3. **Non-commercial model license (L-1)**: `QWEN25_3B` (`Qwen Research License`) is marked `commercialUsePermitted = false`.
+4. **Dense neural memory embeddings (L-5)**: `MemoryEmbeddingProvider` is implemented and optionally wired into `ChatCoordinator`, requiring an optional user-supplied local embedding model to enable `HYBRID_EMBEDDING_PLUS_LEXICAL`.
+5. **Mid-step cancellation in `stable-diffusion.cpp` (L-2)**: Upstream `sd_progress_cb_t` returns `void`.
+6. **External model weights & OCR data**: LLM `.gguf`, Vision `mmproj`, SD weights, and OCR `.traineddata` are intentionally downloaded/imported at runtime rather than bundled in the APK.

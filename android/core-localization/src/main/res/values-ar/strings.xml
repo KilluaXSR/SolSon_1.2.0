@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SolSon</string>
+    <string name="brand_subtitle">ذكاء محلي بالكامل على جهازك</string>
+
+    <!-- Navigation -->
+    <string name="nav_main_section">مساحة العمل</string>
+    <string name="nav_new_chat">محادثة جديدة</string>
+    <string name="nav_media_library">مكتبة الوسائط</string>
+    <string name="nav_memory">الذاكرة الدائمة</string>
+    <string name="nav_models">النماذج المحلية</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_history_section">سجل المحادثات</string>
+    <string name="nav_no_history">لا توجد محادثات محفوظة بعد</string>
+    <string name="nav_open_menu">فتح القائمة</string>
+    <string name="nav_back">رجوع</string>
+
+    <!-- Chat -->
+    <string name="chat_title_default">محادثة جديدة %1$d</string>
+    <string name="chat_welcome_headline">SolSon جاهز</string>
+    <string name="chat_welcome_sub">مساعد ذكاء اصطناعي محلي يعمل بدون إنترنت أصلياً على ARM64.</string>
+    <string name="chat_model_missing_banner">لا يوجد نموذج محلي مُنزّل بعد. افتح النماذج المحلية لاختيار وتنزيل Qwen3-0.6B أو Qwen3-1.7B.</string>
+    <string name="chat_open_models">إدارة النماذج</string>
+    <string name="chat_input_hint">اكتب رسالتك لـ SolSon...</string>
+    <string name="chat_send">إرسال</string>
+    <string name="chat_stop">إيقاف</string>
+    <string name="chat_voice_input">إدخال صوتي</string>
+    <string name="chat_web_search_toggle">تضمين بحث الويب</string>
+    <string name="chat_phase_loading">جاري تحميل النموذج إلى الذاكرة...</string>
+    <string name="chat_phase_preparing">جاري تحضير السياق...</string>
+    <string name="chat_phase_prefilling">جاري قراءة الرسالة...</string>
+    <string name="chat_phase_generating">جاري توليد الإجابة (%1$d رمز)...</string>
+    <string name="chat_phase_finalizing">جاري تنسيق الإجابة...</string>
+    <string name="chat_phase_searching">جاري البحث في الويب...</string>
+    <string name="chat_action_copy">نسخ</string>
+    <string name="chat_action_regenerate">إعادة توليد</string>
+    <string name="chat_action_retry">إعادة المحاولة</string>
+    <string name="chat_action_like">مفيد</string>
+    <string name="chat_action_dislike">غير مفيد</string>
+    <string name="chat_copied">تم النسخ</string>
+    <string name="chat_rename">إعادة تسمية</string>
+    <string name="chat_delete">حذف</string>
+    <string name="chat_rename_title">تغيير اسم المحادثة</string>
+    <string name="chat_cancel">إلغاء</string>
+    <string name="chat_save">حفظ</string>
+    <string name="chat_confirm_delete">هل تريد حذف هذه المحادثة نهائياً؟</string>
+    <string name="chat_sources_header">مصادر الويب</string>
+    <string name="chat_thinking_header">مسار التفكير</string>
+    <string name="chat_stopped_notice">تم إيقاف التوليد.</string>
+    <string name="chat_no_active_model_ready">النموذج المحدد غير جاهز. قم بتنزيل أو استيراد ملف GGUF أولاً.</string>
+
+    <!-- Model Manager -->
+    <string name="models_title">النماذج المحلية</string>
+    <string name="models_subtitle">يتم تنزيل النماذج فقط بناءً على اختيارك الصريح ولا يتم دمجها داخل ملف APK.</string>
+    <string name="models_free_storage">المساحة المتوفرة على الجهاز: %1$s</string>
+    <string name="models_free_ram">الذاكرة الحرة التقديرية: %1$s MB</string>
+    <string name="models_status_not_downloaded">غير مُنزّل</string>
+    <string name="models_status_queued">في قائمة الانتظار</string>
+    <string name="models_status_downloading">جاري التنزيل</string>
+    <string name="models_status_paused">متوقف مؤقتاً</string>
+    <string name="models_status_verifying">جاري التحقق من SHA-256 وGGUF...</string>
+    <string name="models_status_ready">موثّق وجاهز</string>
+    <string name="models_status_failed">فشل التنزيل</string>
+    <string name="models_btn_download">تنزيل</string>
+    <string name="models_btn_pause">إيقاف مؤقت</string>
+    <string name="models_btn_resume">استئناف</string>
+    <string name="models_btn_cancel">إلغاء</string>
+    <string name="models_btn_retry">إعادة المحاولة</string>
+    <string name="models_btn_activate">تعيين كنشط</string>
+    <string name="models_btn_active">النموذج النشط</string>
+    <string name="models_btn_delete">حذف</string>
+    <string name="models_btn_import_local">استيراد ملف GGUF محلي</string>
+    <string name="models_import_hint">هل لديك qwen3.gguf أو qwen3-1.7b.gguf على جهازك بالفعل؟ اختر الخانة لاستيراده.</string>
+    <string name="models_ram_policy">سياسة نموذج واحد في الذاكرة: يقوم SolSon بتفريغ النموذج الحالي تلقائياً قبل تحميل الآخر.</string>
+    <string name="models_sha_label">SHA-256: %1$s</string>
+    <string name="models_size_label">الحجم المتوقع: %1$s</string>
+    <string name="models_quant_label">الضغط: %1$s • المعاملات: %2$s</string>
+
+    <!-- Memory -->
+    <string name="memory_title">الذاكرة الدائمة</string>
+    <string name="memory_subtitle">محفوظة محلياً على جهازك وتُدمج في المحادثات عند التفعيل.</string>
+    <string name="memory_field_name">الاسم</string>
+    <string name="memory_field_description">وصف المستخدم</string>
+    <string name="memory_field_topic">الاهتمامات والمواضيع</string>
+    <string name="memory_field_characteristic">الخصائص والتفضيلات العامة</string>
+    <string name="memory_save_profile">حفظ الملف الشخصي</string>
+    <string name="memory_notes_header">ملاحظات الذاكرة المخصصة</string>
+    <string name="memory_add_note">إضافة ملاحظة</string>
+    <string name="memory_note_title">العنوان</string>
+    <string name="memory_note_content">التفاصيل</string>
+    <string name="memory_clear_all">مسح كل الذاكرة</string>
+    <string name="memory_saved_toast">تم حفظ الذاكرة</string>
+
+    <!-- Media -->
+    <string name="media_title">مكتبة الوسائط</string>
+    <string name="media_honest_notice">النماذج النشطة نصية فقط: نموذجا Qwen3-0.6B وQwen3-1.7B يعالجان النصوص فقط ولا يحللان محتوى الصور. يمكنك تصفح وتنظيم صورك المحلية عبر منتقي صور أندرويد.</string>
+    <string name="media_pick_photos">اختيار صور</string>
+    <string name="media_scan_device">عرض معرض الجهاز</string>
+    <string name="media_empty">لم يتم اختيار وسائط بعد.</string>
+    <string name="media_permission_needed">مطلوب إذن قراءة الوسائط لعرض معرض الجهاز، أو استخدم منتقي الصور بدون إذن تخزين واسع.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_appearance">المظهر واللغة</string>
+    <string name="settings_theme_label">السمة</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_language_label">اللغة</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_section_inference">ضبط الاستدلال والعتاد</string>
+    <string name="settings_preset_rmx">تطبيق الإعداد الآمن لجهاز realme RMX3834 (3.7 GB RAM)</string>
+    <string name="settings_threads">مسارات المعالج: %1$d</string>
+    <string name="settings_context">طول السياق: %1$d</string>
+    <string name="settings_batch">حجم الدفعة: %1$d</string>
+    <string name="settings_max_tokens">أقصى عدد للرموز: %1$d</string>
+    <string name="settings_temperature">الحرارة (Temperature): %1$.2f</string>
+    <string name="settings_thinking_toggle">السماح بمسار تفكير Qwen3</string>
+    <string name="settings_memory_toggle">تضمين الذاكرة الدائمة في الرسائل</string>
+    <string name="settings_benchmark_run">تشغيل اختبار الأداء على الجهاز</string>
+    <string name="settings_benchmark_running">جاري قياس سرعة النموذج النشط...</string>
+    <string name="settings_section_search">مزود بحث الويب</string>
+    <string name="settings_search_enable">تفعيل أداة البحث في الويب</string>
+    <string name="settings_brave_key">مفتاح Brave Search API (اختياري — يُستخدم Wikipedia JSON API عند تركه فارغاً)</string>
+    <string name="settings_section_privacy">الخصوصية وبنية التخزين</string>
+    <string name="settings_privacy_body">تُحفظ المحادثات والإعدادات والذاكرة في التخزين الخاص بالتطبيق على الجهاز (allowBackup=false، بدون تتبع، بدون تسجيل دخول، بدون مزامنة سحابية). ملاحظة: يستخدم Room SQLite وDataStore حماية عزل التطبيق القياسية في أندرويد وليس تشفير SQLCipher على مستوى التطبيق.</string>
+
+    <!-- 1.1.0 Localization & Dual Visual Systems -->
+    <string name="models_file_label">الملف: %1$s</string>
+    <string name="models_ram_rec_label">الذاكرة المقترحة: %1$d MB</string>
+    <string name="models_sha_copied">تم نسخ البصمة</string>
+    <string name="models_delete_confirm_title">حذف ملف النموذج؟</string>
+    <string name="models_delete_confirm_body">هل تريد حذف %1$s من تخزين الجهاز؟ سيُحرّر نحو %2$s.</string>
+    <string name="models_storage_header">تخزين الجهاز</string>
+    <string name="models_ram_header">الذاكرة المتاحة</string>
+    <string name="settings_model_status_ready">جاهز</string>
+    <string name="settings_benchmark_summary">التحميل: %1$d مللي ثانية | السياق: %2$.1f رمز/ث | التوليد: %3$.1f رمز/ث\n%4$s (%5$s)</string>
+    <string name="settings_benchmark_load_label">التحميل</string>
+    <string name="settings_benchmark_prompt_label">السياق</string>
+    <string name="settings_benchmark_decode_label">التوليد</string>
+    <string name="settings_section_visual_system">النظام المرئي</string>
+    <string name="settings_visual_system_hint">تجربتا واجهة مستقلتان تتشاركان نفس المحرك المحلي والنماذج والمحادثات والذاكرة. التبديل لا يقطع التوليد النشط.</string>
+    <string name="settings_visual_system_fiber">Fiber</string>
+    <string name="settings_visual_system_fiber_desc">التجربة المعدنية البصرية الحديثة (الافتراضية)</string>
+    <string name="settings_visual_system_classic">Classic</string>
+    <string name="settings_visual_system_classic_desc">الواجهة الأصلية الخفيفة</string>
+    <string name="settings_brave_status_configured">مُعدّ (المفتاح مخفي)</string>
+    <string name="settings_brave_status_not_configured">غير مُعدّ — يتم استخدام Wikipedia كبديل</string>
+    <string name="settings_brave_replace">استبدال المفتاح</string>
+    <string name="settings_brave_remove">إزالة المفتاح</string>
+    <string name="settings_brave_input_hint">أدخل مفتاح Brave Search API</string>
+    <string name="settings_privacy_backup">عزل محلي</string>
+    <string name="settings_privacy_analytics">بدون تتبع</string>
+    <string name="settings_privacy_cloud">بدون سحابة</string>
+    <string name="settings_privacy_accounts">بدون حساب</string>
+
+    <!-- Fiber Opening & Chat -->
+    <string name="fiber_greeting_default">جاهز للبدء.</string>
+    <string name="fiber_greeting_named">أهلاً بك، %1$s.</string>
+    <string name="fiber_starter_draft_title">صياغة وتحرير</string>
+    <string name="fiber_starter_draft_sub">اكتب خطة عمل موجزة</string>
+    <string name="fiber_starter_draft_prompt">ساعدني في صياغة خطة مشروع موجزة ومنظمة تتضمن المراحل والمخاطر.</string>
+    <string name="fiber_starter_reason_title">تفكير عميق</string>
+    <string name="fiber_starter_reason_sub">حلّل المسألة خطوة بخطوة</string>
+    <string name="fiber_starter_reason_prompt">حلّل هذه المسألة خطوة بخطوة وتحقق من كل افتراض بدقة.</string>
+    <string name="fiber_starter_web_title">ملخص ويب</string>
+    <string name="fiber_starter_web_sub">لخّص موضوعاً محدثاً</string>
+    <string name="fiber_starter_web_prompt">قدّم ملخصاً متوازناً لأحدث تطورات الذكاء الاصطناعي المحلي على الأجهزة.</string>
+    <string name="fiber_starter_code_title">برمجة وتصحيح</string>
+    <string name="fiber_starter_code_sub">راجع تزامن Kotlin</string>
+    <string name="fiber_starter_code_prompt">راجع نمط تزامن Kotlin Coroutines لاكتشاف حالات السباق أو التسربات المحتملة.</string>
+    <string name="fiber_tool_voice">الصوت</string>
+    <string name="fiber_tool_memory">الذاكرة</string>
+    <string name="fiber_tool_models">النماذج</string>
+    <string name="fiber_tool_library">المكتبة</string>
+    <string name="fiber_jump_latest">الأحدث</string>
+    <string name="fiber_copy_code">نسخ</string>
+    <string name="fiber_busy_switch_hint">أوقف التوليد للتبديل بين المحادثات.</string>
+    <string name="fiber_search_history">ابحث في المحادثات…</string>
+    <string name="fiber_group_today">اليوم</string>
+    <string name="fiber_group_week">آخر 7 أيام</string>
+    <string name="fiber_group_older">أقدم</string>
+    <string name="fiber_more_actions">خيارات المحادثة</string>
+    <string name="fiber_close">إغلاق</string>
+    <string name="fiber_clear_memory_title">مسح كل الذاكرة؟</string>
+    <string name="fiber_clear_memory_body">سيتم حذف ملفك الشخصي وكل ملاحظات الذاكرة المخصصة نهائياً من هذا الجهاز.</string>
+    <string name="fiber_phase_tokens">%1$s · %2$d رمز</string>
+    <string name="fiber_web_search_short">ويب</string>
+    <string name="fiber_media_remove">إزالة من القائمة</string>
+    <string name="fiber_media_load_failed">تعذّر تحميل صور معرض الجهاز.</string>
+    <string name="fiber_media_remove_hint">تُزال الصورة من قائمة التطبيق فقط ويبقى ملف جهازك محفوظاً.</string>
+
+    <!-- SystemShellHost Recovery Watchdog -->
+    <string name="shell_recovery_title">تأخّر تبديل الواجهة</string>
+    <string name="shell_recovery_body">لم ينتهِ النظام المرئي المحدد من التهيئة في الوقت المتوقع. تبقى محادثتك النشطة ونموذجك وبياناتك آمنة.</string>
+    <string name="shell_recovery_retry">إعادة المحاولة</string>
+    <string name="shell_recovery_return_previous">العودة للنظام السابق</string>
+    <string name="shell_recovery_open_classic">فتح Classic</string>
+    <string name="shell_recovery_keep_classic">تثبيت Classic كافتراضي</string>
+
+    <!-- 1.1.0 Repair: Localized Statuses, Search Failures & Local Image Studio -->
+    <string name="chat_tps_format">%1$.1f رمز/ث</string>
+    <string name="chat_web_search_failed">تعذّر البحث في الويب (%1$s). تتم الإجابة باستخدام النموذج المحلي فقط.</string>
+    <string name="chat_web_search_no_results">لم يُعثر على نتائج ويب. تتم الإجابة باستخدام النموذج المحلي.</string>
+    <string name="media_pick_media">اختيار صور وفيديو</string>
+    <string name="media_video_badge">فيديو</string>
+    <string name="media_edited_badge">معدّلة</string>
+    <string name="media_item_unavailable">الملف غير متاح أو تعذّرت قراءته</string>
+    <string name="media_validate_list">فحص الوصول</string>
+    <string name="media_edit_image">تحرير محلي</string>
+    <string name="media_edit_title">استوديو الصور المحلي</string>
+    <string name="media_edit_subtitle">تتم المعالجة محلياً بالكامل على الجهاز. يُحفظ ملف جديد دون تعديل صورتك الأصلية.</string>
+    <string name="media_edit_preset_original">الأصلي</string>
+    <string name="media_edit_preset_titanium">تيتانيوم أحادي</string>
+    <string name="media_edit_preset_silver">تباين فضي</string>
+    <string name="media_edit_preset_warm">سيراميك دافئ</string>
+    <string name="media_edit_preset_cool">برودة بصرية</string>
+    <string name="media_edit_brightness">السطوع</string>
+    <string name="media_edit_contrast">التباين</string>
+    <string name="media_edit_saturation">التشبع</string>
+    <string name="media_edit_warmth">الدفء</string>
+    <string name="media_edit_rotate">تدوير 90°</string>
+    <string name="media_edit_flip">قلب أفقي</string>
+    <string name="media_edit_reset">إعادة ضبط</string>
+    <string name="media_edit_save_copy">حفظ نسخة</string>
+    <string name="media_edit_saving">جاري المعالجة على الجهاز…</string>
+    <string name="media_edit_saved">تم حفظ النسخة المعدّلة في مكتبة التطبيق.</string>
+    <string name="media_edit_failed">تعذّر تحرير الصورة: %1$s</string>
+    <string name="media_ai_gen_note">توليد الصور بالذكاء الاصطناعي المحلي غير مفعّل على أجهزة 4 GB RAM في إصدار 1.1.0 لحماية استقرار النموذج النصي. يوفر استوديو الصور المحلي تحريراً خاصاً على الجهاز.</string>
+    <string name="models_import_sha_mismatch">بصمة SHA-256 للملف لا تطابق النموذج المحدد (%1$s). بقيت النماذج المحفوظة سابقاً دون تغيير.</string>
+    <string name="models_import_low_storage">المساحة الحرة غير كافية لاستيراد هذا النموذج بأمان.</string>
+
+    <!-- 1.1.0 Final Completion: Voice, Image Generation Runtime & Telemetry -->
+    <string name="voice_mode_on_device">تعرف صوتي محلي دون اتصال</string>
+    <string name="voice_mode_system">خدمة الكلام في نظام أندرويد</string>
+    <string name="voice_mode_external">تطبيق كلام خارجي</string>
+    <string name="voice_mode_unavailable">التعرف الصوتي غير متاح</string>
+    <string name="voice_listening">جارٍ الاستماع…</string>
+    <string name="voice_stop_listening">إيقاف الاستماع</string>
+    <string name="voice_speak">قراءة بصوت عالٍ</string>
+    <string name="voice_stop_speaking">إيقاف القراءة</string>
+    <string name="voice_perm_needed">يلزم منح إذن الميكروفون للإدخال الصوتي المدمج.</string>
+    <string name="voice_error_no_match">لم يتم التعرف على الكلام. حاول مرة أخرى.</string>
+    <string name="voice_error_network">يتطلب التعرف الصوتي اتصالاً بالإنترنت أو حزمة لغة محلية.</string>
+    <string name="voice_error_lang">حزمة لغة الكلام المحددة غير مثبتة على هذا الجهاز.</string>
+    <string name="voice_error_audio">خطأ في إدخال الميكروفون. تحقق من الأذونات وحاول مجدداً.</string>
+    <string name="voice_error_busy">محرك التعرف الصوتي مشغول حالياً. حاول بعد لحظة.</string>
+    <string name="voice_error_unavailable">خدمة التعرف الصوتي غير متاحة على هذا الجهاز.</string>
+    <string name="voice_error_tts">تشغيل تحويل النص إلى كلام غير متاح لهذه اللغة.</string>
+    <string name="voice_tts_ready">النطق جاهز</string>
+    <string name="voice_tts_unavailable">النطق غير متاح</string>
+    <string name="settings_section_voice">الصوت والإملاء</string>
+    <string name="settings_voice_mode_label">مصدر التعرف الصوتي</string>
+    <string name="settings_voice_tts_label">إخراج الصوت</string>
+
+    <string name="settings_section_runtime">إدارة الموارد والذاكرة</string>
+    <string name="settings_runtime_ram">الذاكرة المتاحة</string>
+    <string name="settings_runtime_tier">فئة الذاكرة</string>
+    <string name="settings_runtime_workload">المهمة النشطة</string>
+    <string name="settings_runtime_pressure">مستوى الضغط</string>
+    <string name="workload_idle">خامل</string>
+    <string name="workload_text">استدلال نصي</string>
+    <string name="workload_imggen">توليد صور</string>
+    <string name="workload_imgedit">تحرير صور محلي</string>
+    <string name="workload_benchmark">اختبار الأداء</string>
+
+    <string name="memory_notes_empty">لا توجد ملاحظات محفوظة بعد. أضف حقائق مختصرة ليتذكرها مساعدك المحلي.</string>
+
+    <string name="imggen_title">استوديو توليد الصور</string>
+    <string name="imggen_subtitle">معمارية توليد محلي بالكامل. لا تغادر الأوصاف أو الصور جهازك.</string>
+    <string name="imggen_backend_missing">محرك الانتشار الأصلي (.so) غير مرتبط بهذا البناء. اربط stable-diffusion.cpp أو ONNX Runtime Mobile لتفعيل التوليد المحلي.</string>
+    <string name="imggen_backend_detected">تم اكتشاف محرك أصلي: %1$s</string>
+    <string name="imggen_model_missing">لا توجد أوزان محلية مثبتة لهذا النموذج. استورد ملف نموذج موثوق من قسم النماذج.</string>
+    <string name="imggen_unsupported_ram">يتطلب ذاكرة آمنة أعلى مما تسمح به فئة هذا الجهاز.</string>
+    <string name="imggen_limited_res">متوافق بدقة منخفضة (الحد الأقصى %1$d بكسل).</string>
+    <string name="imggen_compatible">جاهز للتوليد المحلي التسلسلي (الحد الأقصى %1$d بكسل).</string>
+    <string name="imggen_prompt_hint">صف الصورة المطلوب توليدها محلياً…</string>
+    <string name="imggen_negative_hint">وصف سلبي للاستبعاد (اختياري)</string>
+    <string name="imggen_steps">الخطوات: %1$d</string>
+    <string name="imggen_resolution">الدقة</string>
+    <string name="imggen_seed_hint">البذرة Seed (رقم اختياري)</string>
+    <string name="imggen_generate">توليد محلياً</string>
+    <string name="imggen_cancel">إلغاء التوليد</string>
+    <string name="imggen_import_model">استيراد الأوزان</string>
+    <string name="imggen_delete_model">إزالة الأوزان</string>
+    <string name="imggen_llm_unload_note">سيتم تفريغ النموذج النصي النشط أولاً لحماية ذاكرة الجهاز.</string>
+    <string name="imggen_generated_badge">مولّدة</string>
+    <string name="imggen_section_models">نماذج توليد الصور (أوزان منفصلة)</string>
+    <string name="imggen_models_note">لا يتم تضمين الأوزان داخل حزمة APK. يعمل التوليد محلياً بالتتابع بعد تفريغ النموذج النصي.</string>
+    <string name="imggen_status_checking">جارٍ فحص ميزانية الذاكرة…</string>
+    <string name="imggen_status_unloading">جارٍ تفريغ النموذج النصي…</string>
+    <string name="imggen_status_loading">جارٍ تحميل نموذج الصور…</string>
+    <string name="imggen_status_diffusing">جارٍ التوليد (%1$d/%2$d)…</string>
+    <string name="imggen_status_decoding">جارٍ فك ترميز الصورة…</string>
+    <string name="imggen_status_saving">جارٍ الحفظ محلياً…</string>
+    <string name="imggen_status_cancelling">جارٍ الإلغاء…</string>
+    <string name="imggen_saved_notice">تم حفظ الصورة المولّدة في مكتبة التطبيق.</string>
+    <string name="imggen_open_studio">استوديو توليد الصور</string>
+    <string name="imggen_not_installed">غير مثبت</string>
+    <string name="imggen_installed">مثبت</string>
+
+    <!-- 1.1.0 Multimodal Intelligence, Vision Engine, Attachments, Sweep & Offline Mode -->
+    <string name="attach_media">إرفاق صورة أو فيديو</string>
+    <string name="attach_remove">إزالة المرفق</string>
+    <string name="attach_importing">جارٍ تجهيز الوسائط…</string>
+    <string name="attach_video_badge">فيديو</string>
+    <string name="attach_preview_close">إغلاق المعاينة</string>
+    <string name="attach_analyze_vision">تحليل بالرؤية المحلية</string>
+    <string name="attach_extract_ocr">استخراج النص محلياً (OCR)</string>
+    <string name="attach_count_limit">حتى %1$d مرفقات لكل رسالة</string>
+
+    <string name="vision_section_title">نماذج الرؤية المحلية (GGUF + mmproj)</string>
+    <string name="vision_section_note">نماذج Qwen3 النصية لا يمكنها رؤية الصور مباشرة. استورد نموذجاً متعدد الوسائط مع ملف الإسقاط البصري mmproj المطابق لتفعيل الفهم المحلي للصور.</string>
+    <string name="vision_backend_linked">محرك الوسائط المتعددة الأصلي (mtmd) مرتبط.</string>
+    <string name="vision_backend_missing">مكتبة الرؤية الأصلية (libsolson_vision.so) غير مرتبطة في هذا البناء.</string>
+    <string name="vision_import_model">استيراد النموذج</string>
+    <string name="vision_import_mmproj">استيراد mmproj</string>
+    <string name="vision_delete_files">إزالة الملفات</string>
+    <string name="vision_model_ready">النموذج جاهز</string>
+    <string name="vision_model_missing">النموذج غير موجود</string>
+    <string name="vision_mmproj_ready">mmproj جاهز</string>
+    <string name="vision_mmproj_missing">mmproj مفقود</string>
+    <string name="vision_ocr_separate_title">التعرف المحلي على النص (محرك منفصل)</string>
+    <string name="vision_ocr_unavailable">محرك OCR المحلي المستقل غير مدمج في هذا البناء (لا يُخفى كـ VQA ولا يرفع أي صور).</string>
+    <string name="vision_status_busy">جارٍ التحليل البصري محلياً…</string>
+    <string name="vision_cancel">إلغاء التحليل</string>
+    <string name="workload_vision">تحليل بصري</string>
+    <string name="workload_ocr">استخراج نص OCR</string>
+
+    <string name="bench_sweep_title">اختبار الأداء الشامل والضبط التلقائي</string>
+    <string name="bench_sweep_action">تشغيل الاختبار الشامل</string>
+    <string name="bench_sweep_running">جارٍ اختبار الإعدادات…</string>
+    <string name="bench_sweep_apply">تطبيق الأفضل</string>
+    <string name="bench_sweep_rss">ذروة الذاكرة: %1$d MB</string>
+    <string name="bench_sweep_thermal">الحرارة: %1$s</string>
+    <string name="bench_sweep_simd">SIMD: %1$s</string>
+    <string name="bench_sweep_aborted">توقف مبكراً بسبب ارتفاع الحرارة والخنق الحراري.</string>
+    <string name="settings_kv_cache_label">نوع ذاكرة KV المؤقتة</string>
+    <string name="settings_ubatch_label">الدفعة الدقيقة (n_ubatch)</string>
+    <string name="settings_threads_batch_label">خيوط المعالجة المسبقة</string>
+    <string name="settings_prefix_cache_label">إعادة استخدام ذاكرة البادئة</string>
+
+    <string name="settings_offline_only_title">الوضع المحلي الكامل (دون إنترنت)</string>
+    <string name="settings_offline_only_desc">يعطّل البحث على الويب ويمنع الرجوع إلى خدمات الكلام السحابية.</string>
+    <string name="settings_offline_only_voice_blocked">الوضع المحلي الكامل منع استخدام خدمة الكلام السحابية (لا يوجد محرك محلي مثبت).</string>
+    <string name="imggen_backend_sd_ready">محرك stable-diffusion.cpp الأصلي مرتبط.</string>
+
+    <!-- 1.2.0 Temporary Chat & Branching -->
+    <string name="chat_temporary_title">محادثة مؤقتة %1$d</string>
+    <string name="chat_temporary_banner">محادثة مؤقتة: لا يتم قراءة الذاكرة الدائمة أو حفظ أي معلومات منها.</string>
+    <string name="chat_temporary_action">محادثة مؤقتة</string>
+    <string name="chat_branch_title_format">فرع · %1$s</string>
+    <string name="chat_branch_created_notice">تم إنشاء فرع مستقل من هذه الرسالة.</string>
+    <string name="chat_branch_parent_missing">المحادثة الأصلية لم تعد متاحة.</string>
+    <string name="chat_branch_action">تفريع في محادثة جديدة</string>
+    <string name="chat_open_parent">فتح الأصل</string>
+    <string name="chat_branched_from_label">متفرعة من رسالة سابقة</string>
+
+    <!-- 1.2.0 Smart Adaptive Memory -->
+    <string name="memory_auto_toggle">الذاكرة الذكية التلقائية</string>
+    <string name="memory_auto_desc">تلتقط الحقائق المفيدة محلياً، وتتجنب التكرار، وتنبّه للتعارضات، وتحظر البيانات الحساسة دون موافقة.</string>
+    <string name="memory_topic_prefix">الموضوع: %1$s</string>
+    <string name="memory_importance_prefix">الأولوية: %1$s</string>
+    <string name="memory_topic_general">عام</string>
+    <string name="memory_topic_profile">الملف الشخصي</string>
+    <string name="memory_topic_preferences">التفضيلات</string>
+    <string name="memory_topic_projects">المشاريع</string>
+    <string name="memory_topic_language">اللغة</string>
+    <string name="memory_topic_technical">تقني</string>
+    <string name="memory_topic_schedule">الجدول</string>
+    <string name="memory_importance_low">منخفضة</string>
+    <string name="memory_importance_normal">عادية</string>
+    <string name="memory_importance_high">مرتفعة</string>
+    <string name="memory_auto_badge">تلقائي</string>
+    <string name="memory_conflict_badge">مراجعة تعارض</string>
+    <string name="memory_conflict_keep_old">إبقاء السابق</string>
+    <string name="memory_conflict_replace">اعتماد الجديد</string>
+    <string name="memory_sensitive_title">تم اكتشاف معلومة حساسة</string>
+    <string name="memory_sensitive_body">يبدو أن هذه الملاحظة تحتوي على بيانات حساسة (%1$s). لم يتم حفظها تلقائياً. هل تريد حفظها في الذاكرة المحلية رغم ذلك؟</string>
+    <string name="memory_sensitive_save">حفظ رغم ذلك</string>
+    <string name="memory_sensitive_dismiss">عدم الحفظ</string>
+
+    <!-- 1.2.0 Expanded Catalog & Unified Asset Manager -->
+    <string name="models_unified_header">نظرة موحدة على الأصول المحلية</string>
+    <string name="models_asset_chat">نموذج محادثة</string>
+    <string name="models_asset_vision">نموذج رؤية</string>
+    <string name="models_asset_projector">إسقاط بصري (mmproj)</string>
+    <string name="models_asset_ocr">استخراج نص (OCR)</string>
+    <string name="models_asset_imggen">توليد الصور</string>
+    <string name="models_health_missing">غير موجود</string>
+    <string name="models_health_ready">موثّق</string>
+    <string name="models_health_unpinned">البصمة غير مثبّتة</string>
+    <string name="models_health_partial">غير مكتمل</string>
+    <string name="models_health_corrupt">خلل بالسلامة</string>
+    <string name="models_health_unavailable">غير متاح بهذا البناء</string>
+    <string name="models_license_label">الترخيص: %1$s</string>
+    <string name="models_noncommercial_warning">ترخيص بحثي/تقييمي غير تجاري فقط.</string>
+    <string name="models_arabic_support_label">العربية: %1$s</string>
+    <string name="models_arabic_basic">أساسي</string>
+    <string name="models_arabic_good">جيد</string>
+    <string name="models_arabic_strong">قوي</string>
+    <string name="models_high_ram_warning">يُنصح بأجهزة ذاكرة 6 GB+؛ قد لا يكون مستقراً على 4 GB.</string>
+    <string name="models_sha_unpinned_label">بصمة SHA-256 غير مثبّتة في الكتالوج (تُقاس عند التنزيل/الاستيراد مع فحص ترويسة GGUF).</string>
+    <string name="models_sha_recorded_label">البصمة المقاسة SHA-256: %1$s</string>
+
+    <!-- 1.2.0 Rights, Privacy & Data Control -->
+    <string name="settings_section_rights">الحقوق والخصوصية والبيانات</string>
+    <string name="settings_rights_ip_title">الملكية الفكرية والتراخيص</string>
+    <string name="settings_rights_ip_body">تعود ملكية كود تطبيق SolSon لمالك المشروع. وتخضع المحركات الخارجية (llama.cpp وstable-diffusion.cpp وAndroidX وKotlin) وأوزان النماذج المحمّلة منفصلاً لتراخيصها الخاصة (Apache-2.0 أو MIT أو Meta Llama 3.2 Community أو Qwen Research غير التجاري). لا تُدمج أي أوزان نماذج داخل ملف APK.</string>
+    <string name="settings_rights_expression_title">حرية التعبير والحياد</string>
+    <string name="settings_rights_expression_body">يشغّل SolSon نماذج محلية مفتوحة على جهازك بدون رقابة خادومية أو تتبع للمحتوى أو انتماء سياسي. تعكس الإجابات أوزان النموذج المختار وسياق رسالتك؛ تحقّق من المعلومات الحساسة بشكل مستقل.</string>
+    <string name="settings_rights_network_title">الإفصاح عن البيانات المحلية والشبكة</string>
+    <string name="settings_rights_network_body">تبقى المحادثات والفروع وملاحظات الذاكرة والمرفقات والتعديلات داخل التخزين الخاص بالتطبيق فقط. لا يحدث اتصال بالشبكة إلا عند تنزيل نموذج صراحةً، أو تفعيل بحث الويب (Brave API أو Wikipedia JSON API)، أو استخدام خدمة تعرّف صوتي غير محلية في النظام.</string>
+    <string name="settings_data_summary_title">البيانات المحفوظة محلياً</string>
+    <string name="settings_data_summary_counts">المحادثات: %1$d • الرسائل: %2$d • الذاكرة: %3$d • المرفقات: %4$d (%5$s)</string>
+    <string name="settings_data_export_action">تصدير البيانات (JSON)</string>
+    <string name="settings_data_export_note">يصدّر المحادثات والفروع والذاكرة وبيانات المرفقات محلياً فقط. لا يرفع أي بيانات ويستثني مفاتيح API وأوزان النماذج.</string>
+    <string name="settings_data_export_success">تم التصدير محلياً: %1$s (%2$s)</string>
+    <string name="settings_data_export_failed">فشل التصدير: %1$s</string>
+    <string name="settings_data_delete_chats">حذف كل المحادثات</string>
+    <string name="settings_data_delete_chats_confirm">هل تريد حذف جميع المحادثات والفروع والرسائل وملفات المرفقات المرتبطة نهائياً؟</string>
+    <string name="settings_data_delete_memory">حذف كل الذاكرة</string>
+    <string name="settings_data_delete_memory_confirm">هل تريد حذف ملف الذاكرة وجميع الملاحظات نهائياً؟</string>
+    <string name="settings_data_delete_attachments">حذف ملفات المرفقات</string>
+    <string name="settings_data_delete_attachments_confirm">هل تريد حذف جميع ملفات المرفقات المنسوخة داخل تخزين التطبيق نهائياً؟</string>
+    <string name="settings_data_delete_all">حذف جميع البيانات الشخصية</string>
+    <string name="settings_data_delete_all_title">حذف جميع البيانات الشخصية؟</string>
+    <string name="settings_data_delete_all_confirm">سيؤدي ذلك إلى حذف جميع المحادثات والرسائل والمرفقات والذاكرة ومفاتيح API المخزنة نهائياً. ستبقى ملفات النماذج المُنزّلة والنظام المرئي المختار دون تغيير.</string>
+    <string name="vision_ocr_download_packs">تنزيل بيانات OCR عربية + إنجليزية (~5.5 ميجابايت)</string>
+    <string name="vision_ocr_delete_packs">حذف بيانات OCR</string>
+</resources>

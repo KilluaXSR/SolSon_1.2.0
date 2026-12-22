@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SolSon</string>
+    <string name="brand_subtitle">Local On-Device Intelligence</string>
+
+    <!-- Navigation -->
+    <string name="nav_main_section">Workspace</string>
+    <string name="nav_new_chat">New Chat</string>
+    <string name="nav_media_library">Media Library</string>
+    <string name="nav_memory">User Memory</string>
+    <string name="nav_models">AI Models</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_history_section">Conversation History</string>
+    <string name="nav_no_history">No saved conversations yet</string>
+    <string name="nav_open_menu">Open menu</string>
+    <string name="nav_back">Back</string>
+
+    <!-- Chat -->
+    <string name="chat_title_default">New chat %1$d</string>
+    <string name="chat_welcome_headline">SolSon Ready</string>
+    <string name="chat_welcome_sub">Offline-first local AI running natively on ARM64.</string>
+    <string name="chat_model_missing_banner">No local model downloaded yet. Open AI Models to select and download Qwen3-0.6B or Qwen3-1.7B.</string>
+    <string name="chat_open_models">Manage Models</string>
+    <string name="chat_input_hint">Ask SolSon anything...</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_stop">Stop</string>
+    <string name="chat_voice_input">Voice input</string>
+    <string name="chat_web_search_toggle">Include live web search</string>
+    <string name="chat_phase_loading">Loading model into memory...</string>
+    <string name="chat_phase_preparing">Preparing prompt...</string>
+    <string name="chat_phase_prefilling">Reading prompt context...</string>
+    <string name="chat_phase_generating">Generating response (%1$d tokens)...</string>
+    <string name="chat_phase_finalizing">Finalizing output...</string>
+    <string name="chat_phase_searching">Searching the web...</string>
+    <string name="chat_action_copy">Copy</string>
+    <string name="chat_action_regenerate">Regenerate</string>
+    <string name="chat_action_retry">Retry</string>
+    <string name="chat_action_like">Helpful</string>
+    <string name="chat_action_dislike">Unhelpful</string>
+    <string name="chat_copied">Copied to clipboard</string>
+    <string name="chat_rename">Rename</string>
+    <string name="chat_delete">Delete</string>
+    <string name="chat_rename_title">Rename Conversation</string>
+    <string name="chat_cancel">Cancel</string>
+    <string name="chat_save">Save</string>
+    <string name="chat_confirm_delete">Delete this conversation permanently?</string>
+    <string name="chat_sources_header">Web References</string>
+    <string name="chat_thinking_header">Reasoning Trace</string>
+    <string name="chat_stopped_notice">Generation stopped.</string>
+    <string name="chat_no_active_model_ready">Selected model is not downloaded or ready. Download or import a GGUF model first.</string>
+
+    <!-- Model Manager -->
+    <string name="models_title">AI Models</string>
+    <string name="models_subtitle">Models are downloaded only on explicit user request and never bundled inside the APK.</string>
+    <string name="models_free_storage">Available device storage: %1$s</string>
+    <string name="models_free_ram">Estimated free RAM: %1$s MB</string>
+    <string name="models_status_not_downloaded">Not downloaded</string>
+    <string name="models_status_queued">Queued</string>
+    <string name="models_status_downloading">Downloading</string>
+    <string name="models_status_paused">Paused</string>
+    <string name="models_status_verifying">Verifying SHA-256 &amp; GGUF...</string>
+    <string name="models_status_ready">Verified &amp; Ready</string>
+    <string name="models_status_failed">Failed</string>
+    <string name="models_btn_download">Download</string>
+    <string name="models_btn_pause">Pause</string>
+    <string name="models_btn_resume">Resume</string>
+    <string name="models_btn_cancel">Cancel</string>
+    <string name="models_btn_retry">Retry</string>
+    <string name="models_btn_activate">Set Active</string>
+    <string name="models_btn_active">Active Model</string>
+    <string name="models_btn_delete">Delete</string>
+    <string name="models_btn_import_local">Import Local GGUF</string>
+    <string name="models_import_hint">Already have qwen3.gguf or qwen3-1.7b.gguf on your device? Pick which slot to import into.</string>
+    <string name="models_ram_policy">Single-model RAM policy: SolSon automatically unloads the current model before loading another.</string>
+    <string name="models_sha_label">SHA-256: %1$s</string>
+    <string name="models_size_label">Expected size: %1$s</string>
+    <string name="models_quant_label">Quantization: %1$s • Parameters: %2$s</string>
+
+    <!-- Memory -->
+    <string name="memory_title">User Memory</string>
+    <string name="memory_subtitle">Stored privately on this device and injected into prompts when enabled.</string>
+    <string name="memory_field_name">Name</string>
+    <string name="memory_field_description">User Description</string>
+    <string name="memory_field_topic">Interesting Topics</string>
+    <string name="memory_field_characteristic">General Characteristics &amp; Preferences</string>
+    <string name="memory_save_profile">Save Profile</string>
+    <string name="memory_notes_header">Custom Memory Notes</string>
+    <string name="memory_add_note">Add Note</string>
+    <string name="memory_note_title">Title</string>
+    <string name="memory_note_content">Details</string>
+    <string name="memory_clear_all">Clear All Memory</string>
+    <string name="memory_saved_toast">Memory saved</string>
+
+    <!-- Media -->
+    <string name="media_title">Media Library</string>
+    <string name="media_honest_notice">Text-Only Models Active: Qwen3-0.6B and Qwen3-1.7B are text-only language models and do not inspect image pixels. You can still browse and organize local photos via Android Photo Picker.</string>
+    <string name="media_pick_photos">Pick Photos</string>
+    <string name="media_scan_device">Load Device Gallery</string>
+    <string name="media_empty">No media selected yet.</string>
+    <string name="media_permission_needed">Media read permission is required to list device gallery items, or use Android Photo Picker without broad storage permission.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance &amp; Language</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language_label">Language</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_section_inference">Inference &amp; Hardware Tuning</string>
+    <string name="settings_preset_rmx">Apply realme RMX3834 (3.7 GB RAM) Safe Preset</string>
+    <string name="settings_threads">CPU Threads: %1$d</string>
+    <string name="settings_context">Context Length: %1$d</string>
+    <string name="settings_batch">Batch Size: %1$d</string>
+    <string name="settings_max_tokens">Max Generation Tokens: %1$d</string>
+    <string name="settings_temperature">Temperature: %1$.2f</string>
+    <string name="settings_thinking_toggle">Allow Qwen3 Thinking Trace</string>
+    <string name="settings_memory_toggle">Include User Memory in Prompts</string>
+    <string name="settings_benchmark_run">Run On-Device Benchmark</string>
+    <string name="settings_benchmark_running">Benchmarking active model...</string>
+    <string name="settings_section_search">Web Search Provider</string>
+    <string name="settings_search_enable">Enable Web Search Tool</string>
+    <string name="settings_brave_key">Brave Search API Key (Optional — Wikipedia JSON API used when blank)</string>
+    <string name="settings_section_privacy">Privacy &amp; Storage Architecture</string>
+    <string name="settings_privacy_body">Conversations, settings, and user memory reside in app-private Android sandbox storage (allowBackup=false, zero analytics, zero login, zero cloud sync). Note: Room SQLite and DataStore use standard OS app-sandbox protection rather than custom SQLCipher application-level encryption.</string>
+
+    <!-- 1.1.0 Localization & Dual Visual Systems -->
+    <string name="models_file_label">File: %1$s</string>
+    <string name="models_ram_rec_label">Rec. RAM: %1$d MB</string>
+    <string name="models_sha_copied">Checksum copied</string>
+    <string name="models_delete_confirm_title">Delete Model File?</string>
+    <string name="models_delete_confirm_body">Remove %1$s from device storage? This frees approximately %2$s.</string>
+    <string name="models_storage_header">Device Storage</string>
+    <string name="models_ram_header">Memory Headroom</string>
+    <string name="settings_model_status_ready">Ready</string>
+    <string name="settings_benchmark_summary">Load: %1$d ms | Prompt: %2$.1f tok/s | Decode: %3$.1f tok/s\n%4$s (%5$s)</string>
+    <string name="settings_benchmark_load_label">Load</string>
+    <string name="settings_benchmark_prompt_label">Prompt</string>
+    <string name="settings_benchmark_decode_label">Decode</string>
+    <string name="settings_section_visual_system">Visual System</string>
+    <string name="settings_visual_system_hint">Independent interface experiences sharing the same local engine, models, chats, and memory. Switching keeps active generation running.</string>
+    <string name="settings_visual_system_fiber">Fiber</string>
+    <string name="settings_visual_system_fiber_desc">Modern metallic optical experience (default)</string>
+    <string name="settings_visual_system_classic">Classic</string>
+    <string name="settings_visual_system_classic_desc">Original lightweight interface</string>
+    <string name="settings_brave_status_configured">Configured (key hidden)</string>
+    <string name="settings_brave_status_not_configured">Not configured — Wikipedia fallback active</string>
+    <string name="settings_brave_replace">Replace Key</string>
+    <string name="settings_brave_remove">Remove Key</string>
+    <string name="settings_brave_input_hint">Enter Brave Search API key</string>
+    <string name="settings_privacy_backup">Local sandbox</string>
+    <string name="settings_privacy_analytics">Zero analytics</string>
+    <string name="settings_privacy_cloud">Zero cloud sync</string>
+    <string name="settings_privacy_accounts">No account required</string>
+
+    <!-- Fiber Opening & Chat -->
+    <string name="fiber_greeting_default">Ready when you are.</string>
+    <string name="fiber_greeting_named">Good to see you, %1$s.</string>
+    <string name="fiber_starter_draft_title">Draft &amp; Refine</string>
+    <string name="fiber_starter_draft_sub">Outline a launch brief</string>
+    <string name="fiber_starter_draft_prompt">Help me outline a concise, structured project plan with clear milestones and risks.</string>
+    <string name="fiber_starter_reason_title">Deep Reasoning</string>
+    <string name="fiber_starter_reason_sub">Trace logic step by step</string>
+    <string name="fiber_starter_reason_prompt">Break down this problem step by step and check every assumption carefully.</string>
+    <string name="fiber_starter_web_title">Web Brief</string>
+    <string name="fiber_starter_web_sub">Summarize a live topic</string>
+    <string name="fiber_starter_web_prompt">Give me a balanced overview of recent developments in local on-device AI.</string>
+    <string name="fiber_starter_code_title">Code &amp; Debug</string>
+    <string name="fiber_starter_code_sub">Review a Kotlin race</string>
+    <string name="fiber_starter_code_prompt">Review a Kotlin coroutine concurrency pattern for potential race conditions and leaks.</string>
+    <string name="fiber_tool_voice">Voice</string>
+    <string name="fiber_tool_memory">Memory</string>
+    <string name="fiber_tool_models">Models</string>
+    <string name="fiber_tool_library">Library</string>
+    <string name="fiber_jump_latest">Latest</string>
+    <string name="fiber_copy_code">Copy</string>
+    <string name="fiber_busy_switch_hint">Stop generation to switch conversations.</string>
+    <string name="fiber_search_history">Search conversations…</string>
+    <string name="fiber_group_today">Today</string>
+    <string name="fiber_group_week">Previous 7 Days</string>
+    <string name="fiber_group_older">Older</string>
+    <string name="fiber_more_actions">Conversation actions</string>
+    <string name="fiber_close">Close</string>
+    <string name="fiber_clear_memory_title">Clear All Memory?</string>
+    <string name="fiber_clear_memory_body">This permanently removes your saved profile and all custom memory notes from this device.</string>
+    <string name="fiber_phase_tokens">%1$s · %2$d tokens</string>
+    <string name="fiber_web_search_short">Web</string>
+    <string name="fiber_media_remove">Remove from list</string>
+    <string name="fiber_media_load_failed">Could not load device gallery items.</string>
+    <string name="fiber_media_remove_hint">Removes the item from this app list only; your device photo is kept.</string>
+
+    <!-- SystemShellHost Recovery Watchdog -->
+    <string name="shell_recovery_title">Interface Switch Delayed</string>
+    <string name="shell_recovery_body">The selected visual system did not finish initializing in time. Your active conversation, model, and data remain safe.</string>
+    <string name="shell_recovery_retry">Retry</string>
+    <string name="shell_recovery_return_previous">Return to Previous</string>
+    <string name="shell_recovery_open_classic">Open Classic</string>
+    <string name="shell_recovery_keep_classic">Keep Classic as default</string>
+
+    <!-- 1.1.0 Repair: Localized Statuses, Search Failures & Local Image Studio -->
+    <string name="chat_tps_format">%1$.1f tok/s</string>
+    <string name="chat_web_search_failed">Web search unavailable (%1$s). Answering using the local model only.</string>
+    <string name="chat_web_search_no_results">No web results found. Answering using the local model.</string>
+    <string name="media_pick_media">Pick Photos &amp; Videos</string>
+    <string name="media_video_badge">VIDEO</string>
+    <string name="media_edited_badge">EDITED</string>
+    <string name="media_item_unavailable">File unavailable or unreadable</string>
+    <string name="media_validate_list">Check Access</string>
+    <string name="media_edit_image">Edit Locally</string>
+    <string name="media_edit_title">Local Image Studio</string>
+    <string name="media_edit_subtitle">Processed 100% on-device. Saves a new copy without changing your original photo.</string>
+    <string name="media_edit_preset_original">Original</string>
+    <string name="media_edit_preset_titanium">Titanium Mono</string>
+    <string name="media_edit_preset_silver">Silver Contrast</string>
+    <string name="media_edit_preset_warm">Warm Ceramic</string>
+    <string name="media_edit_preset_cool">Optical Cool</string>
+    <string name="media_edit_brightness">Brightness</string>
+    <string name="media_edit_contrast">Contrast</string>
+    <string name="media_edit_saturation">Saturation</string>
+    <string name="media_edit_warmth">Warmth</string>
+    <string name="media_edit_rotate">Rotate 90°</string>
+    <string name="media_edit_flip">Flip</string>
+    <string name="media_edit_reset">Reset</string>
+    <string name="media_edit_save_copy">Save Copy</string>
+    <string name="media_edit_saving">Processing on device…</string>
+    <string name="media_edit_saved">Saved edited copy to app library.</string>
+    <string name="media_edit_failed">Could not edit image: %1$s</string>
+    <string name="media_ai_gen_note">On-device text-to-image diffusion is not enabled on 4 GB RAM devices in 1.1.0 to protect LLM stability. Local Image Studio provides private on-device editing.</string>
+    <string name="models_import_sha_mismatch">File SHA-256 does not match the selected catalog model (%1$s). Existing saved models were left untouched.</string>
+    <string name="models_import_low_storage">Not enough free storage to import this model safely.</string>
+
+    <!-- 1.1.0 Final Completion: Voice, Image Generation Runtime & Telemetry -->
+    <string name="voice_mode_on_device">On-Device Offline Speech</string>
+    <string name="voice_mode_system">Android System Speech Service</string>
+    <string name="voice_mode_external">External Speech Intent</string>
+    <string name="voice_mode_unavailable">Speech Recognition Unavailable</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_stop_listening">Stop Listening</string>
+    <string name="voice_speak">Read aloud</string>
+    <string name="voice_stop_speaking">Stop reading</string>
+    <string name="voice_perm_needed">Microphone permission is needed for integrated voice input.</string>
+    <string name="voice_error_no_match">No speech recognized. Please try again.</string>
+    <string name="voice_error_network">Speech recognition requires a network connection or an offline language pack.</string>
+    <string name="voice_error_lang">Selected speech language pack is not installed on this device.</string>
+    <string name="voice_error_audio">Microphone input error. Check audio permissions and try again.</string>
+    <string name="voice_error_busy">Speech recognizer is busy. Try again in a moment.</string>
+    <string name="voice_error_unavailable">Speech recognition service is unavailable on this device.</string>
+    <string name="voice_error_tts">Text-to-speech playback is unavailable for this language.</string>
+    <string name="voice_tts_ready">TTS Ready</string>
+    <string name="voice_tts_unavailable">TTS Unavailable</string>
+    <string name="settings_section_voice">Voice &amp; Audio</string>
+    <string name="settings_voice_mode_label">Recognition Source</string>
+    <string name="settings_voice_tts_label">Speech Output</string>
+
+    <string name="settings_section_runtime">Adaptive Runtime &amp; Memory</string>
+    <string name="settings_runtime_ram">Available RAM</string>
+    <string name="settings_runtime_tier">Memory Tier</string>
+    <string name="settings_runtime_workload">Active Workload</string>
+    <string name="settings_runtime_pressure">Pressure Level</string>
+    <string name="workload_idle">Idle</string>
+    <string name="workload_text">Text Inference</string>
+    <string name="workload_imggen">Image Generation</string>
+    <string name="workload_imgedit">Local Image Edit</string>
+    <string name="workload_benchmark">Benchmark</string>
+
+    <string name="memory_notes_empty">No saved notes yet. Add concise facts you want your local assistant to remember.</string>
+
+    <string name="imggen_title">AI Image Studio</string>
+    <string name="imggen_subtitle">Local-first generation architecture. Prompts and images never leave your device.</string>
+    <string name="imggen_backend_missing">Native diffusion runtime (.so) is not linked in this build. Link stable-diffusion.cpp or ONNX Runtime Mobile to enable offline generation.</string>
+    <string name="imggen_backend_detected">Native runtime detected: %1$s</string>
+    <string name="imggen_model_missing">No local weights installed for this model. Import a verified model file in Models.</string>
+    <string name="imggen_unsupported_ram">Requires more safe RAM than this device tier permits.</string>
+    <string name="imggen_limited_res">Compatible at reduced resolution (max %1$d px).</string>
+    <string name="imggen_compatible">Ready for sequential local generation (max %1$d px).</string>
+    <string name="imggen_prompt_hint">Describe the image to generate locally…</string>
+    <string name="imggen_negative_hint">Negative prompt (optional)</string>
+    <string name="imggen_steps">Steps: %1$d</string>
+    <string name="imggen_resolution">Resolution</string>
+    <string name="imggen_seed_hint">Seed (optional number)</string>
+    <string name="imggen_generate">Generate Locally</string>
+    <string name="imggen_cancel">Cancel Generation</string>
+    <string name="imggen_import_model">Import Weights</string>
+    <string name="imggen_delete_model">Remove Weights</string>
+    <string name="imggen_llm_unload_note">The active text model will be unloaded first to protect device memory.</string>
+    <string name="imggen_generated_badge">AI GEN</string>
+    <string name="imggen_section_models">Image Generation Models (Separate Weights)</string>
+    <string name="imggen_models_note">Weights are never bundled inside the APK. On-device diffusion runs sequentially after unloading the text model.</string>
+    <string name="imggen_status_checking">Checking memory budget…</string>
+    <string name="imggen_status_unloading">Unloading text model…</string>
+    <string name="imggen_status_loading">Loading image model…</string>
+    <string name="imggen_status_diffusing">Diffusing (%1$d/%2$d)…</string>
+    <string name="imggen_status_decoding">Decoding output…</string>
+    <string name="imggen_status_saving">Saving locally…</string>
+    <string name="imggen_status_cancelling">Cancelling…</string>
+    <string name="imggen_saved_notice">Saved generated image to app library.</string>
+    <string name="imggen_open_studio">AI Image Studio</string>
+    <string name="imggen_not_installed">Not Installed</string>
+    <string name="imggen_installed">Installed</string>
+
+    <!-- 1.1.0 Multimodal Intelligence, Vision Engine, Attachments, Sweep & Offline Mode -->
+    <string name="attach_media">Attach photo or video</string>
+    <string name="attach_remove">Remove attachment</string>
+    <string name="attach_importing">Preparing media…</string>
+    <string name="attach_video_badge">VIDEO</string>
+    <string name="attach_preview_close">Close preview</string>
+    <string name="attach_analyze_vision">Analyze with Vision</string>
+    <string name="attach_extract_ocr">Run Offline OCR</string>
+    <string name="attach_count_limit">Up to %1$d attachments per message</string>
+
+    <string name="vision_section_title">Local Vision Models (GGUF + mmproj)</string>
+    <string name="vision_section_note">Text-only Qwen3 models cannot inspect images directly. Import both a multimodal GGUF model and its matching mmproj projector to enable offline VQA.</string>
+    <string name="vision_backend_linked">Native multimodal backend (mtmd) linked.</string>
+    <string name="vision_backend_missing">Native mtmd library (libsolson_vision.so) is not linked in this build.</string>
+    <string name="vision_import_model">Import Model</string>
+    <string name="vision_import_mmproj">Import mmproj</string>
+    <string name="vision_delete_files">Remove Files</string>
+    <string name="vision_model_ready">Model Ready</string>
+    <string name="vision_model_missing">Model Missing</string>
+    <string name="vision_mmproj_ready">mmproj Ready</string>
+    <string name="vision_mmproj_missing">mmproj Missing</string>
+    <string name="vision_ocr_separate_title">Local OCR (Separate Engine)</string>
+    <string name="vision_ocr_unavailable">Standalone offline OCR is not bundled in this build (never disguised as VQA, never uploads images).</string>
+    <string name="vision_status_busy">Running local visual analysis…</string>
+    <string name="vision_cancel">Cancel Analysis</string>
+    <string name="workload_vision">Vision Analysis</string>
+    <string name="workload_ocr">Offline OCR</string>
+
+    <string name="bench_sweep_title">Performance Sweep &amp; Auto-Tune</string>
+    <string name="bench_sweep_action">Run Sweep</string>
+    <string name="bench_sweep_running">Testing configurations…</string>
+    <string name="bench_sweep_apply">Apply Recommended</string>
+    <string name="bench_sweep_rss">Peak RSS: %1$d MB</string>
+    <string name="bench_sweep_thermal">Thermal: %1$s</string>
+    <string name="bench_sweep_simd">SIMD: %1$s</string>
+    <string name="bench_sweep_aborted">Stopped early due to severe thermal throttling.</string>
+    <string name="settings_kv_cache_label">KV Cache Type</string>
+    <string name="settings_ubatch_label">Micro-batch (n_ubatch)</string>
+    <string name="settings_threads_batch_label">Prefill Threads</string>
+    <string name="settings_prefix_cache_label">Reuse Prompt Prefix Cache</string>
+
+    <string name="settings_offline_only_title">Offline-Only Mode</string>
+    <string name="settings_offline_only_desc">Disables web search and blocks non-on-device speech recognition fallbacks.</string>
+    <string name="settings_offline_only_voice_blocked">Offline-only mode blocked cloud speech fallback (no on-device recognizer installed).</string>
+    <string name="imggen_backend_sd_ready">Native stable-diffusion.cpp backend linked.</string>
+
+    <!-- 1.2.0 Temporary Chat & Branching -->
+    <string name="chat_temporary_title">Temporary chat %1$d</string>
+    <string name="chat_temporary_banner">Temporary chat: memory is neither read nor saved in this conversation.</string>
+    <string name="chat_temporary_action">Temporary Chat</string>
+    <string name="chat_branch_title_format">Branch · %1$s</string>
+    <string name="chat_branch_created_notice">Created an independent branch from this message.</string>
+    <string name="chat_branch_parent_missing">Original conversation is no longer available.</string>
+    <string name="chat_branch_action">Branch in new chat</string>
+    <string name="chat_open_parent">Open original</string>
+    <string name="chat_branched_from_label">Branched from an earlier message</string>
+
+    <!-- 1.2.0 Smart Adaptive Memory -->
+    <string name="memory_auto_toggle">Smart Auto-Memory</string>
+    <string name="memory_auto_desc">Detects useful facts locally, skips duplicates, flags conflicts, and blocks sensitive data without consent.</string>
+    <string name="memory_topic_prefix">Topic: %1$s</string>
+    <string name="memory_importance_prefix">Priority: %1$s</string>
+    <string name="memory_topic_general">General</string>
+    <string name="memory_topic_profile">Profile</string>
+    <string name="memory_topic_preferences">Preferences</string>
+    <string name="memory_topic_projects">Projects</string>
+    <string name="memory_topic_language">Language</string>
+    <string name="memory_topic_technical">Technical</string>
+    <string name="memory_topic_schedule">Schedule</string>
+    <string name="memory_importance_low">Low</string>
+    <string name="memory_importance_normal">Normal</string>
+    <string name="memory_importance_high">High</string>
+    <string name="memory_auto_badge">Auto</string>
+    <string name="memory_conflict_badge">Conflict review</string>
+    <string name="memory_conflict_keep_old">Keep previous</string>
+    <string name="memory_conflict_replace">Use new</string>
+    <string name="memory_sensitive_title">Sensitive Detail Detected</string>
+    <string name="memory_sensitive_body">This note appears to contain sensitive data (%1$s). It was NOT saved automatically. Save it to local memory anyway?</string>
+    <string name="memory_sensitive_save">Save Anyway</string>
+    <string name="memory_sensitive_dismiss">Do Not Save</string>
+
+    <!-- 1.2.0 Expanded Catalog & Unified Asset Manager -->
+    <string name="models_unified_header">Unified Local Asset Overview</string>
+    <string name="models_asset_chat">Chat LLM</string>
+    <string name="models_asset_vision">Vision LLM</string>
+    <string name="models_asset_projector">Projector (mmproj)</string>
+    <string name="models_asset_ocr">Offline OCR</string>
+    <string name="models_asset_imggen">Image Generation</string>
+    <string name="models_health_missing">Missing</string>
+    <string name="models_health_ready">Verified</string>
+    <string name="models_health_unpinned">Checksum unpinned</string>
+    <string name="models_health_partial">Partial</string>
+    <string name="models_health_corrupt">Integrity issue</string>
+    <string name="models_health_unavailable">Unavailable in build</string>
+    <string name="models_license_label">License: %1$s</string>
+    <string name="models_noncommercial_warning">Non-commercial research/evaluation license only.</string>
+    <string name="models_arabic_support_label">Arabic: %1$s</string>
+    <string name="models_arabic_basic">Basic</string>
+    <string name="models_arabic_good">Good</string>
+    <string name="models_arabic_strong">Strong</string>
+    <string name="models_high_ram_warning">Recommended for 6 GB+ RAM devices; may be unstable on 4 GB devices.</string>
+    <string name="models_sha_unpinned_label">SHA-256 not pinned in catalog (measured on import/download; GGUF header still verified).</string>
+    <string name="models_sha_recorded_label">Measured SHA-256: %1$s</string>
+
+    <!-- 1.2.0 Rights, Privacy & Data Control -->
+    <string name="settings_section_rights">Rights, Privacy &amp; Data</string>
+    <string name="settings_rights_ip_title">Intellectual Property &amp; Licenses</string>
+    <string name="settings_rights_ip_body">SolSon application code belongs to its project owner. Third-party engines (llama.cpp, stable-diffusion.cpp, AndroidX, Kotlin) and externally downloaded model weights remain governed by their own licenses (Apache-2.0, MIT, Meta Llama 3.2 Community, or Qwen Research Non-Commercial). No model weights are bundled in the APK.</string>
+    <string name="settings_rights_expression_title">Freedom of Expression &amp; Neutrality</string>
+    <string name="settings_rights_expression_body">SolSon runs open local models on your device without server-side moderation, content tracking, or political affiliation. Responses reflect the chosen model weights and your prompt context; verify sensitive facts independently.</string>
+    <string name="settings_rights_network_title">Local Data &amp; Network Disclosure</string>
+    <string name="settings_rights_network_body">Chats, branches, memory notes, attachments, and edits remain strictly in app-private storage. Network access occurs only when you explicitly download a model, enable Web Search (Brave API or Wikipedia JSON API), or use a non-offline Android speech recognizer.</string>
+    <string name="settings_data_summary_title">Stored Local Data</string>
+    <string name="settings_data_summary_counts">Chats: %1$d • Messages: %2$d • Memory: %3$d • Attachments: %4$d (%5$s)</string>
+    <string name="settings_data_export_action">Export Data (JSON)</string>
+    <string name="settings_data_export_note">Exports conversations, branches, memory, and attachment metadata locally. Never uploads data and excludes API keys and model weights.</string>
+    <string name="settings_data_export_success">Exported locally: %1$s (%2$s)</string>
+    <string name="settings_data_export_failed">Export failed: %1$s</string>
+    <string name="settings_data_delete_chats">Delete All Chats</string>
+    <string name="settings_data_delete_chats_confirm">Permanently delete all conversations, branches, messages, and linked attachment files?</string>
+    <string name="settings_data_delete_memory">Delete All Memory</string>
+    <string name="settings_data_delete_memory_confirm">Permanently delete your memory profile and all memory notes?</string>
+    <string name="settings_data_delete_attachments">Delete Attachment Files</string>
+    <string name="settings_data_delete_attachments_confirm">Permanently delete all copied chat attachment files from app storage?</string>
+    <string name="settings_data_delete_all">Delete All Personal Data</string>
+    <string name="settings_data_delete_all_title">Delete All Personal Data?</string>
+    <string name="settings_data_delete_all_confirm">This permanently deletes all conversations, messages, attachments, memory, and stored API keys. Downloaded model files and your selected visual system remain intact.</string>
+    <string name="vision_ocr_download_packs">Download Arabic + English OCR (~5.5 MB)</string>
+    <string name="vision_ocr_delete_packs">Remove OCR Data</string>
+</resources>
