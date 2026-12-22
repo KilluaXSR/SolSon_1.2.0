@@ -79,6 +79,14 @@ jobs:
           set -o pipefail
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
+      - name: Fetch pinned native engine sources
+        working-directory: android
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./scripts/fetch-llama-cpp.sh
+          ./scripts/fetch-sd-cpp.sh
+
       - name: Locate Android project
         id: project
         shell: bash
