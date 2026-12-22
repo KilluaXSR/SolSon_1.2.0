@@ -25,20 +25,22 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify and unpack source archive
+      - name: Verify and unpack source archive when present
         shell: bash
         run: |
           set -euo pipefail
           ARCHIVE='SolSon-1.2.0-repository-layout(1).zip'
-          test -s "$ARCHIVE"
-          unzip -t "$ARCHIVE"
-          mkdir -p _solson_unpack
-          unzip -q "$ARCHIVE" -d _solson_unpack
-          echo "Archive top-level contents:"
-          find _solson_unpack -mindepth 1 -maxdepth 2 -print | head -200
-          cp -a _solson_unpack/. .
-          rm -rf _solson_unpack "$ARCHIVE"
-          echo "Project roots:"
+          if [ -s "$ARCHIVE" ]; then
+            unzip -t "$ARCHIVE"
+            mkdir -p _solson_unpack
+            unzip -q "$ARCHIVE" -d _solson_unpack
+            echo "Archive top-level contents:"
+            find _solson_unpack -mindepth 1 -maxdepth 2 -print | head -200
+            cp -a _solson_unpack/. .
+            rm -rf _solson_unpack "$ARCHIVE"
+          else
+            echo "Archive already extracted in a previous run; using committed project."
+          fi
           find . -maxdepth 3 \( -name settings.gradle -o -name settings.gradle.kts -o -name gradlew \) -print
           test -d android || test -f settings.gradle || test -f settings.gradle.kts
 
@@ -67,7 +69,8 @@ jobs:
           SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
           test -x "$SDKMANAGER"
-          echo "$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "$SDK_ROOT" >> "$GITHUB_PATH"
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null
