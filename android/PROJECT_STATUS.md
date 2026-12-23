@@ -1,6 +1,6 @@
 # SolSon AI 1.2.0 — Project Status & Verification Report
 
-> **Important honesty notice:** No JDK, Gradle, Android SDK/NDK, `cmake`, `clang++`, `adb`, or `gh` CLI existed in the environment that produced this source project. **No Kotlin/Java/C++ compilation, JUnit execution, KSP schema export, R8 shrink build, APK packaging, or physical-device testing has been performed.** Do not treat static checks as runtime verification.
+> **Build/runtime milestone:** SolSon AI 1.2.0 was successfully built into an APK, and the project owner confirmed that the resulting application launches and works. This build and basic runtime confirmation occurred outside the source-audit environment described below. The audit environment itself had no JDK, Gradle, Android SDK/NDK, `cmake`, `clang++`, `adb`, or `gh` CLI, so the audit could not independently reproduce the build. The 97 JUnit methods, full native/build reproducibility, R8 details, 16 KB ELF alignment of the delivered APK, and comprehensive device/feature test coverage remain unverified unless separately evidenced.
 
 ## 1. Implemented Features (Source Complete)
 
@@ -34,18 +34,21 @@ Checks actually executed on the source tree after the Phase 5 audit and final pr
 - `:experience:fiber` isolation: `0` `com.solson.feature.*` imports, `0` `braveSearchApiKey` references.
 - Security & hygiene scan (SolSon code): `0` `TODO`/`FIXME`/`HACK`/`XXX`, `0` suspicious `Log.*` calls, `0` hardcoded secrets, `0` cleartext remote `http://` URLs, `0` missing `SolSonIcons`/`FiberOpticIcons` refs, `0` deprecated `Locale(...)` constructors.
 
-## 3. Not Yet Compiled or Tested (Unverified)
+## 3. Verification Still Pending or Not Independently Reproduced
 
-- Gradle sync, Kotlin/Android compilation, KSP Room schema JSON export, and R8 release build.
+The project owner reports that the 1.2.0 APK build succeeded and that the installed application launches and works. The following items were not established by the available source-audit evidence and should not be presented as completed without build logs, artifact inspection, or test results:
+
 - Execution of the 97 pure-JVM JUnit tests (`./gradlew testDebugUnitTest`).
-- CMake/NDK `27.2.12479018` compilation and linking of `libsolson_llama.so`, `libsolson_vision.so`, and `libsolson_sd.so` (including `GGML_MAX_NAME=128`, `solson_ggml_compat.h`, KleidiAI ON/OFF, pthread pool with `GGML_OPENMP=OFF`, and `libc++_shared.so`).
-- `16 KB` ELF LOAD alignment check (`llvm-readelf -l`) on all packaged `arm64-v8a` `.so` files.
-- Physical device verification (RAM/LMK, thermal throttling, `tok/s`, Vision, OCR download & recognition, ImageGen, RTL Arabic, Fiber↔Classic live switch).
+- Independent clean-checkout reproduction of the complete Gradle + CMake/NDK build in the audit environment.
+- KSP Room schema JSON export and R8 release-build verification.
+- Detailed native library/linkage verification for `libsolson_llama.so`, `libsolson_vision.so`, and `libsolson_sd.so` in the delivered APK.
+- `16 KB` ELF LOAD alignment check (`llvm-readelf -l`) on every packaged `arm64-v8a` `.so` file.
+- Comprehensive device testing across RAM/LMK pressure, thermal throttling, sustained `tok/s`, Vision, OCR download and recognition, ImageGen, voice, RTL Arabic, and Fiber↔Classic live switching. Basic app operation has been confirmed by the project owner, but that is not equivalent to this full test matrix.
 
 ## 4. Known Risks / Remaining Setup Steps
 
 1. **`GGML_CPU_KLEIDIAI=ON` default FetchContent (L-3)**: `llama.cpp/ggml/src/ggml-cpu/CMakeLists.txt` downloads `kleidiai-v1.32.0-src.tar.gz` at CMake configure time when enabled; pass `-Psolson.kleidiai=false` on offline build hosts (`--offline` also requires a pre-populated Gradle cache).
-2. **Compile/link verification pending**: Both native trees are now vendored and statically checked, but full NDK compilation and linking remain unverified until built on a workstation with JDK 17 + Android SDK 35 + NDK `27.2.12479018`.
+2. **Independent native artifact verification pending**: The project has a successfully built and working 1.2.0 APK according to the project owner. This report does not contain the build logs or inspected APK/native artifacts needed to independently confirm the exact native linkage and packaged-library properties.
 3. **Non-commercial model license (L-1)**: `QWEN25_3B` (`Qwen Research License`) is marked `commercialUsePermitted = false`.
 4. **Dense neural memory embeddings (L-5)**: `MemoryEmbeddingProvider` is implemented and optionally wired into `ChatCoordinator`, requiring an optional user-supplied local embedding model to enable `HYBRID_EMBEDDING_PLUS_LEXICAL`.
 5. **Mid-step cancellation in `stable-diffusion.cpp` (L-2)**: Upstream `sd_progress_cb_t` returns `void`.
