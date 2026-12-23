@@ -1,0 +1,201 @@
+# SolSon Community License
+## SCL-1.0
+
+**Copyright © 2026 SolSon AI Project and its respective lawful copyright holders. All rights reserved.**
+
+**Project:** SolSon AI  
+**License:** SolSon Community License 1.0 (SCL-1.0)
+
+---
+
+## 1. Purpose and Principles
+
+SolSon AI is made publicly available for the benefit of the community.
+
+This license is intended to allow people to use, study, repair, and freely share SolSon while protecting the project's identity, ownership, and integrity against unauthorized commercial exploitation, impersonation, and the creation of competing products derived from its code.
+
+Public availability does not constitute a transfer of ownership or a grant of unrestricted rights.
+
+## 2. Definitions
+
+For the purposes of this license:
+
+- **SolSon:** The original software project, its covered source code, application packages, and project materials owned by the relevant rights holder(s).
+- **Licensor:** The lawful copyright holder(s) of the specific SolSon materials being licensed.
+- **Official Repository:** A repository explicitly designated by the Licensor as an official SolSon source.
+- **Fork:** An independently hosted copy of an official repository or its source code.
+- **Modified Copy:** A version containing changes to the original SolSon code.
+- **Commercial Exploitation:** Selling, charging for access, monetizing redistribution, or otherwise generating revenue directly from providing SolSon or access to its covered code.
+- **Competing Product:** A separate software product whose core purpose substantially replicates SolSon's functionality and which is created using substantial portions of SolSon's protected code.
+
+## 3. Permissions Granted
+
+Subject to compliance with this license, you are permitted to:
+
+1. Download, install, and use SolSon free of charge.
+2. Use SolSon for personal, educational, research, and other lawful activities.
+3. Redistribute unmodified copies of the original application and source code without charging for access.
+4. Modify existing code to repair bugs, correct defects, resolve security issues, improve compatibility, and maintain existing functionality.
+5. Share repair patches and modified copies free of charge, provided that the conditions in this license are followed.
+6. Share official repository links and project information to help others discover and obtain SolSon.
+7. Submit voluntary improvements and corrections to the official project.
+
+These permissions are non-exclusive, non-transferable, and subject to the conditions below.
+
+## 4. Restrictions
+
+You may not:
+
+### 4.1 Commercial Exploitation
+
+- Sell SolSon, its covered source code, or its application packages.
+- Charge users for downloading, installing, accessing, or receiving SolSon.
+- Offer paid subscriptions, paid access, or paid distribution of SolSon.
+- Monetize the redistribution or presentation of SolSon as a paid product.
+- Bundle SolSon with a paid offering where payment is required to obtain or use SolSon.
+
+Using SolSon as a tool in your own lawful activities, including activities that independently generate income, is not by itself commercial exploitation under this section, provided that SolSon itself is not sold, monetized, or offered as a paid service.
+
+### 4.2 Ownership and Attribution
+
+- Claim ownership or original authorship of SolSon.
+- Remove, conceal, falsify, or alter original copyright and license notices.
+- Claim to be the official SolSon developer, publisher, or rights holder without authorization.
+- Present an unofficial copy or modified version as an official SolSon release.
+
+### 4.3 Competing and Derived Products
+
+- Use substantial portions of SolSon's protected code to create, develop, market, or distribute a competing or replacement product.
+- Repurpose SolSon's code into a substantially independent product that reproduces its core functionality.
+- Rebrand a modified copy as a separate original product to bypass the restrictions of this license.
+
+This restriction concerns the use of SolSon's protected code. It does not claim ownership over general ideas, concepts, techniques, or independently developed implementations that do not copy protected SolSon material.
+
+### 4.4 Unofficial Representation
+
+You may not use SolSon's name, identity, or branding in a manner that falsely suggests official approval, sponsorship, publication, or endorsement.
+
+### 4.5 Unlawful or Harmful Use
+
+You may not use or distribute SolSon in a manner that violates applicable law or intentionally facilitates unlawful or harmful activities.
+
+Nothing in this section is intended to restrict lawful research, security testing, education, or legitimate technical use.
+
+## 5. Modification and Community Distribution
+
+Modifications are permitted only within the scope of the repair and maintenance permissions granted in Section 3.
+
+A person distributing a modified copy must:
+
+1. Clearly identify it as an unofficial modified version.
+2. Describe the changes made.
+3. Preserve all original copyright and attribution notices.
+4. Include the complete, unmodified SCL-1.0 license text.
+5. Preserve the original project identity without implying official endorsement.
+6. Distribute the modified copy without charging for access or generating revenue from its redistribution.
+
+Modifications must not be used to create a competing or replacement product prohibited by Section 4.3.
+
+## 6. Official Repositories and Forks
+
+The following are the designated official SolSon repositories:
+
+- https://github.com/KilluaXSR/SolSonAi
+- https://github.com/KilluaXSR/SolSon_1.2.0
+
+Only repositories explicitly authorized by the Licensor may claim official SolSon status.
+
+Any third-party fork, mirror, or repository redistributing covered SolSon materials must:
+
+- Include the complete SCL-1.0 license text without modification.
+- Preserve the original copyright and attribution notices.
+- Clearly identify itself as unofficial.
+- Identify any modifications made to the original project.
+- Not claim official ownership, publication, or endorsement.
+- Not replace this license with a modified version or a different license for the covered SolSon materials.
+
+A fork or mirror does not become an official SolSon repository merely by copying the original project.
+
+Additional independent files may carry separate licenses only where they are genuinely distinct from the covered SolSon materials and do not remove or override the rights and restrictions applicable to those materials.
+
+## 7. Project Identity and Trademarks
+
+This license does not grant ownership of, or unrestricted rights to use, the SolSon name, logo, branding, or other protected identity elements.
+
+Any authorized use of project identity must not imply that an unofficial version is an official release.
+
+All trademark and branding rights remain with their respective lawful owners.
+
+## 8. Third-Party Components
+
+SolSon may contain or depend on third-party libraries, frameworks, engines, models, assets, and other components.
+
+Those components are not automatically covered by this license.
+
+Their respective copyright notices, licenses, and distribution conditions remain applicable and must be respected.
+
+Where a third-party license grants rights that differ from this license, that third-party license governs the relevant third-party component.
+
+Nothing in this license attempts to revoke or restrict rights granted by third-party licensors.
+
+## 9. Contributions
+
+Voluntary contributions submitted to the official SolSon repositories remain the property of their respective contributors unless a separate written agreement states otherwise.
+
+By submitting a contribution, the contributor agrees that the contribution may be incorporated and distributed as part of SolSon under SCL-1.0, provided that the contributor has the legal right to grant that permission.
+
+Contributors must not submit material that they do not have permission to license.
+
+The Licensor may review, accept, reject, or modify contributions at its discretion.
+
+## 10. Termination and Violations
+
+Any permission granted under this license terminates automatically if you materially violate its conditions.
+
+Where legally permitted, the Licensor may provide written notice describing the violation and an opportunity to correct it within 30 days.
+
+If the violation is corrected within that period, permissions may be reinstated to the extent permitted by applicable law.
+
+Termination does not remove obligations that arose before termination, nor does it eliminate any remedies available under applicable law.
+
+## 11. Disclaimer of Warranty
+
+SolSon is provided "AS IS" and "AS AVAILABLE", without warranties or conditions of any kind, to the maximum extent permitted by applicable law.
+
+The Licensor does not guarantee that SolSon will be error-free, uninterrupted, secure, compatible with every device, or suitable for every purpose.
+
+## 12. Limitation of Liability
+
+To the maximum extent permitted by applicable law, the Licensor shall not be liable for indirect, incidental, special, consequential, or other damages arising from the use, modification, distribution, or inability to use SolSon.
+
+Nothing in this section excludes liability that cannot legally be excluded.
+
+## 13. Interpretation and Applicable Law
+
+This license shall be interpreted in accordance with applicable law.
+
+If any provision is held invalid or unenforceable, the remaining provisions shall remain effective to the extent permitted by law.
+
+Failure to enforce a provision does not constitute a permanent waiver of that provision.
+
+## 14. Entire License and Amendments
+
+This document constitutes the license governing the covered SolSon materials.
+
+No person may modify this license text and continue to represent the modified text as the official SCL-1.0 license.
+
+The Licensor may publish a new license version or grant separate written permissions.
+
+Any exception or additional permission must be expressly authorized by the lawful rights holder in writing.
+
+---
+
+**SolSon Community License (SCL-1.0)**
+
+**Free for the community. Protected by its creators.**
+
+Official project repositories:
+
+https://github.com/KilluaXSR/SolSonAi
+
+https://github.com/KilluaXSR/SolSon_1.2.0
