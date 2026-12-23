@@ -125,16 +125,16 @@ See the detailed [Build Guide](android/BUILD_GUIDE.md) before building. A releas
 
 ## Verification status — read before relying on the source
 
-The source export's documented audit environment did not contain JDK, Gradle, Android SDK/NDK, CMake, or an Android device. Therefore:
+**Build and basic runtime confirmation:** SolSon AI 1.2.0 was successfully built into an APK, and the resulting application was launched and confirmed working, as reported by the project owner. That build took place outside the source-audit environment described in the detailed status report.
 
-- Static source checks and selected upstream metadata/header checks were performed and are documented.
-- The 97 listed JVM test methods have **not** been executed.
-- Kotlin/Java compilation and Gradle sync have **not** been verified.
-- Native CMake/NDK compilation and linking have **not** been verified.
-- APK packaging, R8 release processing, and 16 KB ELF alignment have **not** been verified on built artifacts.
-- Physical-device behavior, performance, thermal behavior, and all media workflows remain **unverified** until tested on hardware.
+The separate source-audit environment did not contain JDK, Gradle, Android SDK/NDK, CMake, or an Android device, so the audit team could not independently reproduce that build. The following checks remain unconfirmed unless separately recorded:
 
-Do not interpret the presence of implementation code, a release entry, or a model catalog as proof that every feature is production-ready. The detailed [Project Status & Verification Report](android/PROJECT_STATUS.md) is the authoritative source for what has and has not been checked.
+- Execution of the 97 listed JVM test methods.
+- Reproducibility of the build from a clean checkout in the audit environment.
+- R8 release processing and 16 KB ELF alignment verification on the delivered APK's native libraries.
+- Full device test coverage for RAM pressure, thermal behavior, sustained inference performance, and every Vision/OCR/ImageGen/voice workflow.
+
+The successful APK build and basic app operation are real project milestones, but they do not by themselves prove that every listed feature or every device configuration is production-ready. The detailed [Project Status & Verification Report](android/PROJECT_STATUS.md) distinguishes confirmed build/runtime milestones from tests still pending.
 
 ## Documentation
 
